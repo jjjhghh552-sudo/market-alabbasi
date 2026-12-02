@@ -840,21 +840,6 @@
     }
 
     let state = loadData();
-    // تحميل أحدث بيانات المتجر المشتركة من الخادم؛ تبقى بيانات الجهاز كنسخة احتياطية فقط.
-    async function loadSharedData() {
-      try {
-        const response = await fetch('/api/store', { cache: 'no-store' });
-        if (!response.ok) throw new Error('تعذر تحميل البيانات المشتركة');
-        const result = await response.json();
-        if (result && result.data && typeof result.data === 'object') {
-          state = { ...cloneDefault(), ...result.data };
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        }
-      } catch (error) {
-        console.warn('Shared store data unavailable:', error);
-      }
-      renderPage();
-    }
     let logoTaps = 0;
     let tapTimer = null;
 
@@ -1676,12 +1661,47 @@
       document.getElementById("adminPanel").classList.remove("active");
     }
 
+    // Shared cloud storage: the server keeps the Supabase secret key private.
+    async function saveCloudState(data) {
+      const response = await fetch("/api/store", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      if (!response.ok) {
+        const detail = await response.text().catch(() => "");
+        throw new Error("Cloud save failed (" + response.status + "): " + detail);
+      }
+      return true;
+    }
+
+    async function initializeStore() {
+      try {
+        const response = await fetch("/api/store", { cache: "no-store" });
+        if (!response.ok) throw new Error("Cloud load failed: " + response.status);
+        const result = await response.json();
+        if (result && result.data && typeof result.data === "object") {
+          state = { ...cloneDefault(), ...result.data };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } else {
+          // First visit: seed the shared database from this device's saved data.
+          state = loadData();
+          await saveCloudState(state);
+        }
+      } catch (err) {
+        console.error("Supabase load error:", err);
+        state = loadData();
+        showToast("تعذر الاتصال بالسحابة؛ تحقق من إعدادات Supabase");
+      }
+      renderPage();
+    }
+
     async function saveAllSettings() {
       state.name = document.getElementById("inpName").value.trim() || "ماركت العباسي";
       state.phone = document.getElementById("inpPhone").value.trim() || "01006760999";
       state.address = document.getElementById("inpAddress").value.trim() || "مول طيبة، المنطقة 11";
       state.bgColor = document.getElementById("inpBgColor").value || "#f8fafc";
-      state.bannerColor = document.getElementById("inpBannerColor").value || "#065f46";
+      state.bannerColor = document.getElementById("inpBannerColor").value || "#0646b8";
 
       const logoUrlVal = document.getElementById("inpLogoUrl").value.trim();
       if (logoUrlVal) state.logoData = logoUrlVal;
@@ -1692,29 +1712,28 @@
       state.qrUrl = document.getElementById("inpQrUrl").value.trim() || window.location.href;
 
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderPage();
       try {
-        const response = await fetch('/api/store', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'x-admin-password': getAdminPass() },
-          body: JSON.stringify({ data: state })
-        });
-        const result = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(result.error || 'تعذر حفظ البيانات على الخادم');
-        renderPage();
-        showToast("تم حفظ التعديلات لكل الأجهزة بنجاح");
-      } catch (error) {
-        console.error(error);
-        renderPage();
-        showToast("لم يتم الحفظ المشترك. تحقق من إعدادات Supabase ثم أعد المحاولة");
+        await saveCloudState(state);
+        showToast("تم حفظ التعديلات للجميع بنجاح");
+      } catch (err) {
+        console.error("Supabase save error:", err);
+        showToast("تعذر الحفظ السحابي. راجع إعدادات Supabase وVercel");
       }
     }
 
-    function resetDefaults() {
+    async function resetDefaults() {
       localStorage.removeItem(STORAGE_KEY);
       state = cloneDefault();
       openAdmin();
       renderPage();
-      showToast("تمت استعادة الإعدادات الافتراضية");
+      try {
+        await saveCloudState(state);
+        showToast("تمت استعادة الإعدادات الافتراضية للجميع");
+      } catch (err) {
+        console.error("Supabase reset error:", err);
+        showToast("تعذر الحفظ السحابي. راجع إعدادات Supabase وVercel");
+      }
     }
 
     function downloadUpdatedHtml() {
@@ -1732,7 +1751,7 @@
       showToast("تم تحميل ملف index.html المحدث بجميع تعديلاتك");
     }
 
-    loadSharedData();
+    initializeStore();
   </script>
 </body>
 </html>
