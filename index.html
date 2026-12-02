@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ماركت العباسي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg-top: #0646b8;
+      --bg-body: #eaf2ff;
+      --card: #ffffff;
+      --emerald: #0755c9;
+      --emerald-dark: #06358d;
+      --gold: #f59e0b;
+      --gold-light: #fef3c7;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * {
+      box-sizing: border-box;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+    body {
+      margin: 0;
+      background-color: var(--bg-body);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .top-banner {
+      background: repeating-linear-gradient(110deg,#0752c8 0 52px,#ffcf00 52px 104px);
+      background-size: cover;
+      background-position: center;
+      padding: 32px 16px 76px;
+      text-align: center;
+      color: #fff;
+      border-bottom-left-radius: 36px;
+      border-bottom-right-radius: 36px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 14px 30px rgba(4, 47, 46, 0.25);
+    }
+    .top-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,35,105,.78), rgba(0,35,105,.94));
+      pointer-events: none;
+    }
+    .banner-inner { position: relative; z-index: 1; }
+    .logo-crown-wrap {
+      width: 102px;
+      height: 102px;
+      margin: 0 auto 12px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 50%, #b45309 100%);
+      padding: 3.5px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+      transition: transform 0.16s ease;
+    }
+    .logo-crown-wrap:active { transform: scale(0.94); }
+    .logo-core {
+      width: 100%;
+      height: 100%;
+      border-radius: 24.5px;
+      background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .logo-core img { width: 100%; height: 100%; object-fit: cover; }
+    .logo-svg { width: 40px; height: 40px; margin-bottom: 2px; }
+    .logo-brand { font-size: 14px; font-weight: 900; color: #fef3c7; line-height: 1.1; }
+    h1 { margin: 0 0 6px; font-size: 28px; font-weight: 900; letter-spacing: -0.3px; }
+    .address-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.34);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      color: #e2e8f0;
+    }
+    .container {
+      max-width: 680px;
+      margin: -48px auto 0;
+      padding: 0 16px 40px;
+      position: relative;
+      z-index: 2;
+    }
+    .tabs-bar {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      border-radius: 14px;
+      padding: 10px 12px;
+      min-width: 88px;
+      flex: 1 1 auto;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 800;
+      transition: all 0.16s ease;
+    }
+    .tab-btn .tab-ic { font-size: 20px; line-height: 1; }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #065f46, #047857);
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(6, 95, 70, 0.25);
+    }
+    .section-card {
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(6px);
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 10px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: #064e3b;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* الأزرار الرئيسية والأزرار الفرعية بداخلها */
+    .btn-block-wrapper {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .btn-block-wrapper:last-child { margin-bottom: 0; }
+    .action-item {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      cursor: pointer;
+      width: 100%;
+      text-align: right;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .action-item:active { transform: scale(0.985); }
+    .action-left { display: flex; align-items: center; gap: 12px; }
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      color: #fff;
+    }
+    .ic-emerald { background: linear-gradient(135deg, #059669, #10b981); }
+    .ic-wa { background: linear-gradient(135deg, #16a34a, #22c55e); }
+    .ic-vf { background: linear-gradient(135deg, #dc2626, #ef4444); }
+    .ic-insta { background: linear-gradient(135deg, #2563eb, #3b82f6); }
+    .ic-gold { background: linear-gradient(135deg, #d97706, #f59e0b); }
+    .ic-dark { background: linear-gradient(135deg, #1e293b, #334155); }
+
+    .action-title { font-size: 15px; font-weight: 800; color: #0f172a; display: block; }
+    .action-sub { font-size: 12px; color: var(--muted); font-weight: 600; display: block; }
+    .pill-tag {
+      background: #e2e8f0;
+      color: #0f172a;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+    .pill-vf { background: #fee2e2; color: #b91c1c; }
+    .pill-insta { background: #dbeafe; color: #1d4ed8; }
+    .pill-green { background: #dcfce7; color: #15803d; }
+
+    .sub-buttons-grid {
+      margin-top: 10px;
+      padding-top: 10px;
+      padding-right: 12px;
+      border-right: 2px dashed #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sub-action-btn {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      cursor: pointer;
+      text-align: right;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0f172a;
+      transition: background 0.14s ease;
+    }
+    .sub-action-btn:hover { background: #e2e8f0; }
+
+    /* حاسبة تحويل فودافون كاش بالشبكة والمبلغ */
+    .vf-transfer-box {
+      background: #fff5f5;
+      border: 1px solid #fecaca;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .vf-transfer-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: #991b1b;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .net-chips {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 480px) { .net-chips { grid-template-columns: repeat(2, 1fr); } }
+    .net-chip {
+      border: 1.5px solid #fca5a5;
+      background: #ffffff;
+      color: #7f1d1d;
+      border-radius: 12px;
+      padding: 8px 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+    .net-chip.active {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #dc2626;
+      box-shadow: 0 4px 10px rgba(220, 38, 38, 0.25);
+    }
+    .dial-preview-box {
+      background: #ffffff;
+      border: 1px dashed #f87171;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 10px 0 12px;
+      font-size: 13px;
+      color: #0f172a;
+    }
+    .dial-code-highlight {
+      font-family: monospace;
+      font-size: 15px;
+      font-weight: 900;
+      color: #b91c1c;
+      direction: ltr;
+      display: inline-block;
+    }
+    .btn-vf-dial {
+      width: 100%;
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px rgba(185, 28, 28, 0.25);
+    }
+    .btn-vf-dial:active { transform: scale(0.985); }
+
+    /* بطاقات العروض (كتابة وصور) */
+    .offer-box {
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      border-radius: 16px;
+      padding: 14px 16px;
+      border-right: 4px solid var(--gold);
+      margin-bottom: 12px;
+    }
+    .offer-box:last-child { margin-bottom: 0; }
+    .offer-img {
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .offer-title { font-size: 15.5px; font-weight: 800; color: #0f172a; }
+    .offer-desc { font-size: 13px; color: var(--muted); margin-top: 3px; }
+
+    .qr-center { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
+    #qrcode {
+      padding: 14px;
+      background: #fff;
+      border-radius: 20px;
+      border: 2px solid #e2e8f0;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+    }
+    .btn-group { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; width: 100%; }
+    .btn {
+      padding: 10px 16px;
+      border-radius: 13px;
+      border: none;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-emerald { background: #065f46; color: #fff; }
+    .btn-soft { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+    .btn-danger { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+
+    /* لوحة التحكم */
+    .auth-box, .admin-panel { display: none; border: 2px solid var(--gold); background: #fffbeb; }
+    .auth-box.active, .admin-panel.active { display: block; }
+    .admin-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #fde68a;
+      padding-bottom: 10px;
+    }
+    .admin-tab-btn {
+      background: #fff;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .admin-tab-btn.active { background: #d97706; color: #fff; border-color: #d97706; }
+    .admin-subpanel { display: none; }
+    .admin-subpanel.active { display: block; }
+
+    label { display: block; font-weight: 700; font-size: 13px; margin: 10px 0 4px; color: #0f172a; }
+    input, textarea, select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1px solid #cbd5e1;
+      font-size: 13.5px;
+      background: #fff;
+    }
+    input[type="color"] { height: 40px; padding: 3px; cursor: pointer; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 480px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .manage-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .manage-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .footer-manage { text-align: center; margin-top: 18px; }
+    .footer-manage button {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #cbd5e1;
+      color: var(--muted);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 999;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; }
+  
+    /* الواجهة المعتمدة: أزرق ملكي وأصفر مثل صورة المحل */
+    body { background: linear-gradient(180deg,#dceaff 0%,#f7faff 55%,#fff7d1 100%); }
+    .top-banner { border: 5px solid #ffd21a; border-top: 0; border-radius: 0 0 34px 34px; padding: 34px 16px 72px; box-shadow: 0 12px 28px rgba(0,35,105,.28); }
+    .top-banner::after { content:""; position:absolute; top:0; left:0; right:0; height:18px; background:repeating-linear-gradient(90deg,#0752c8 0 38px,#ffcf00 38px 76px); border-bottom:3px solid #ffd21a; }
+    h1 { color:#fff; font-size:clamp(32px,7vw,48px); text-shadow:2px 4px 0 #b91c1c,0 5px 12px #001b55; }
+    .logo-crown-wrap { border:4px solid #ffd21a; background:linear-gradient(135deg,#ffdf31,#e9a900); width:112px;height:112px; }
+    .logo-core { background:linear-gradient(145deg,#0646b8,#001d68); }
+    .address-chip { background:#06358d; border:2px solid #ffcf00; color:#fff; font-weight:900; }
+    .container { max-width:760px; margin:-38px auto 0; }
+    .tabs-bar { background:#0646b8; border:3px solid #ffcf00; border-radius:24px; box-shadow:0 8px 18px rgba(0,35,105,.2); }
+    .tab-btn { color:#073b91; background:#fff; border:2px solid #ffcf00; font-weight:900; }
+    .tab-btn.active { background:linear-gradient(135deg,#ffdf27,#ffbd00); color:#073b91; box-shadow:0 5px 12px rgba(0,0,0,.18); }
+    .section-card { border:3px solid #ffcf00; border-radius:24px; box-shadow:0 8px 22px rgba(0,40,120,.14); }
+    .section-head h2 { color:#0646b8; }
+    .btn-block-wrapper { background:#edf4ff; border:2px solid #ffcf00; border-radius:20px; }
+    .action-item { border:2px solid #ffcf00; border-radius:18px; box-shadow:0 4px 10px rgba(0,40,120,.08); }
+    .ic-emerald,.ic-insta { background:linear-gradient(135deg,#0752c8,#002d83); }
+    .btn-emerald { background:linear-gradient(135deg,#0752c8,#002d83); border:2px solid #ffcf00; }
+    .btn-soft { border:2px solid #ffcf00; color:#0646b8; }
+    @media(max-width:480px){ .top-banner{padding-top:42px}.container{padding-left:11px;padding-right:11px}.section-card{padding:15px} }
+
+  </style>
+</head>
+<body>
+  <header class="top-banner" id="topBanner">
+    <div class="banner-inner">
+      <div class="logo-crown-wrap" id="storeLogo" role="button" tabindex="0" title="اضغط 5 مرات لفتح لوحة التحكم">
+        <div class="logo-core" id="logoInner"></div>
+      </div>
+      <h1 id="storeName">ماركت العباسي</h1>
+      <div class="address-chip" id="storeAddress">📍 مول طيبة، المنطقة 11</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- شريط الأقسام الديناميكي -->
+    <nav class="tabs-bar" id="tabsBar" aria-label="أقسام المتجر"></nav>
+
+    <!-- محتوى القسم المختار -->
+    <section id="activeTabContainer"></section>
+
+    <!-- رمز QR الموحد -->
+    <section class="section-card">
+      <div class="section-head">
+        <h2>📲 رمز الـ QR الموحد للمحل</h2>
+      </div>
+      <div class="qr-center">
+        <div id="qrcode"></div>
+        <div id="qrUrlText" style="font-size: 12px; color: var(--muted); word-break: break-all;"></div>
+        <div class="btn-group">
+          <button class="btn btn-emerald" type="button" onclick="downloadQR()">تحميل صورة QR للطباعة</button>
+          <button class="btn btn-soft" type="button" onclick="copySiteUrl()">نسخ رابط الصفحة</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- نافذة دخول لوحة التحكم -->
+    <section class="section-card auth-box" id="authBox">
+      <div class="section-head">
+        <h2>🔐 دخول لوحة التحكم</h2>
+      </div>
+      <label for="passInput">أدخل الرمز السري</label>
+      <input id="passInput" type="password" inputmode="numeric" placeholder="أدخل الرمز السري" />
+      <div class="btn-group" style="margin-top: 12px; justify-content: flex-start;">
+        <button class="btn btn-emerald" type="button" onclick="verifyPass()">دخول</button>
+        <button class="btn btn-soft" type="button" onclick="hideAuth()">إلغاء</button>
+      </div>
+    </section>
+
+    <!-- لوحة التحكم الشاملة -->
+    <section class="section-card admin-panel" id="adminPanel">
+      <div class="section-head">
+        <h2>⚙️ لوحة تحكم ماركت العباسي الشاملة</h2>
+      </div>
+
+      <div class="section-card" style="margin:12px 0;padding:14px;background:#fff8df;border:1px solid #e8c75a">
+        <h3>🔐 تغيير الرقم السري للوحة التحكم</h3>
+        <label for="newAdminPass">الرقم السري الجديد (6 أرقام أو أكثر)</label>
+        <input id="newAdminPass" type="password" inputmode="numeric" placeholder="اكتب الرقم السري الجديد" />
+        <button class="btn btn-emerald" type="button" onclick="changeAdminPassword()">حفظ الرقم السري الجديد</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab-btn active" type="button" onclick="switchAdminTab('general', this)">1. البيانات والشعار والخلفية</button>
+        <button class="admin-tab-btn" type="button" onclick="switchAdminTab('sections', this)">2. الأقسام</button>
+        <button class="admin-tab-btn" type="button" onclick="switchAdminTab('buttons', this)">3. الأزرار والأزرار الداخلية</button>
+        <button class="admin-tab-btn" type="button" onclick="switchAdminTab('offers', this)">4. العروض (صور/كتابة) والـ QR</button>
+      </div>
+
+      <!-- تبويب 1: البيانات والشعار والخلفية -->
+      <div class="admin-subpanel active" id="admin-sub-general">
+        <div class="grid-2">
+          <div>
+            <label for="inpName">اسم المحل</label>
+            <input id="inpName" type="text" />
+          </div>
+          <div>
+            <label for="inpPhone">رقم التحويل / الهاتف الأساسي</label>
+            <input id="inpPhone" type="text" />
+          </div>
+        </div>
+
+        <label for="inpAddress">العنوان</label>
+        <input id="inpAddress" type="text" />
+
+        <div class="grid-2">
+          <div>
+            <label for="inpLogoFile">رفع صورة شعار من الهاتف</label>
+            <input id="inpLogoFile" type="file" accept="image/*" onchange="handleImageUpload(event, 'logo')" />
+          </div>
+          <div>
+            <label for="inpLogoUrl">أو رابط صورة الشعار (URL)</label>
+            <input id="inpLogoUrl" type="url" placeholder="https://..." />
+          </div>
+        </div>
+        <div style="margin-top: 6px;">
+          <button class="btn btn-soft" type="button" onclick="clearLogo()">استعادة الشعار الذهبي الافتراضي</button>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="inpBgColor">لون خلفية الصفحة</label>
+            <input id="inpBgColor" type="color" value="#f8fafc" />
+          </div>
+          <div>
+            <label for="inpBannerColor">لون خلفية الرأس العلوي</label>
+            <input id="inpBannerColor" type="color" value="#065f46" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="inpBgFile">رفع صورة خلفية للصفحة من الهاتف</label>
+            <input id="inpBgFile" type="file" accept="image/*" onchange="handleImageUpload(event, 'bg')" />
+          </div>
+          <div>
+            <label for="inpBgUrl">أو رابط صورة خلفية (URL)</label>
+            <input id="inpBgUrl" type="url" placeholder="https://..." />
+          </div>
+        </div>
+        <div style="margin-top: 6px;">
+          <button class="btn btn-soft" type="button" onclick="clearBgImage()">إزالة صورة الخلفية</button>
+        </div>
+      </div>
+
+      <!-- تبويب 2: الأقسام -->
+      <div class="admin-subpanel" id="admin-sub-sections">
+        <div id="adminSectionsList"></div>
+        <div class="manage-card" style="background: #f0fdf4; border-color: #bbf7d0;">
+          <strong>➕ إضافة قسم جديد</strong>
+          <div class="grid-2">
+            <div>
+              <label for="newSecTitle">اسم القسم</label>
+              <input id="newSecTitle" type="text" placeholder="مثال: المخبوزات" />
+            </div>
+            <div>
+              <label for="newSecIcon">أيقونة القسم</label>
+              <input id="newSecIcon" type="text" value="🛍️" />
+            </div>
+          </div>
+          <label for="newSecType">نوع محتوى القسم</label>
+          <select id="newSecType">
+            <option value="buttons">قسم أزرار وروابط تفاعلية</option>
+            <option value="offers">قسم عروض (كتابة وصور)</option>
+          </select>
+          <button class="btn btn-emerald" type="button" style="margin-top: 10px;" onclick="addSection()">إضافة القسم</button>
+        </div>
+      </div>
+
+      <!-- تبويب 3: الأزرار والأزرار الداخلية -->
+      <div class="admin-subpanel" id="admin-sub-buttons">
+        <div class="manage-card" style="background: #eff6ff; border-color: #bfdbfe;">
+          <strong>➕ إضافة زر رئيسي جديد داخل قسم</strong>
+          <div class="grid-2">
+            <div>
+              <label for="newBtnSection">اختر القسم</label>
+              <select id="newBtnSection"></select>
+            </div>
+            <div>
+              <label for="newBtnType">وظيفة الزر</label>
+              <select id="newBtnType">
+                <option value="tel">اتصال هاتفي مباشر</option>
+                <option value="contacts">فتح لوحة الاتصال / جهات الاتصال</option>
+                <option value="copy">نسخ رقم أو نص</option>
+                <option value="whatsapp">واتساب</option>
+                <option value="link">رابط خارجي</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label for="newBtnTitle">عنوان الزر</label>
+              <input id="newBtnTitle" type="text" placeholder="مثال: الدفع الإلكتروني" />
+            </div>
+            <div>
+              <label for="newBtnSub">الوصف الفرعي</label>
+              <input id="newBtnSub" type="text" placeholder="مثال: اختر وسيلة الدفع أو التحويل" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label for="newBtnValue">الرقم أو الرابط أو النص</label>
+              <input id="newBtnValue" type="text" placeholder="01014969691 أو https://..." />
+            </div>
+            <div>
+              <label for="newBtnBadge">الأيقونة والشارة</label>
+              <div style="display: flex; gap: 6px;">
+                <input id="newBtnIcon" type="text" value="⚡" style="width: 56px; text-align: center;" />
+                <input id="newBtnBadge" type="text" placeholder="مثال: فتح" />
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-emerald" type="button" style="margin-top: 10px;" onclick="addButton()">إضافة الزر الرئيسي</button>
+        </div>
+
+        <h3 style="font-size: 15px; margin: 14px 0 8px;">تعديل الأزرار الحالية وإضافة أزرار فرعية بداخلها:</h3>
+        <div id="adminButtonsList"></div>
+      </div>
+
+      <!-- تبويب 4: العروض (صور / كتابة) والـ QR -->
+      <div class="admin-subpanel" id="admin-sub-offers">
+        <label for="inpQrUrl">رابط الموقع لرمز الـ QR</label>
+        <input id="inpQrUrl" type="url" />
+
+        <div class="manage-card" style="background: #fefce8; border-color: #fde047; margin-top: 12px;">
+          <strong>➕ إضافة عرض جديد (كتابة وصورة اختيارية)</strong>
+          <div class="grid-2">
+            <div>
+              <label for="newOfferTitle">عنوان العرض</label>
+              <input id="newOfferTitle" type="text" placeholder="مثال: عرض الأسبوع على المنظفات" />
+            </div>
+            <div>
+              <label for="newOfferDesc">تفاصيل العرض / السعر</label>
+              <input id="newOfferDesc" type="text" placeholder="مثال: خصم 20% لفترة محدودة" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label for="newOfferImgFile">رفع صورة العرض من الهاتف</label>
+              <input id="newOfferImgFile" type="file" accept="image/*" onchange="handleNewOfferImage(event)" />
+            </div>
+            <div>
+              <label for="newOfferImgUrl">أو رابط صورة العرض (اختياري)</label>
+              <input id="newOfferImgUrl" type="url" placeholder="https://..." />
+            </div>
+          </div>
+          <button class="btn btn-emerald" type="button" style="margin-top: 10px;" onclick="addOfferItem()">إضافة العرض</button>
+        </div>
+
+        <div id="adminOffersList"></div>
+      </div>
+
+      <div class="btn-group" style="margin-top: 16px; justify-content: flex-start; border-top: 1px solid #fde68a; padding-top: 12px;">
+        <button class="btn btn-emerald" type="button" onclick="saveAllSettings()">💾 حفظ كل التعديلات</button>
+        <button class="btn btn-soft" type="button" onclick="downloadUpdatedHtml()">📥 تحميل ملف index.html المحدث</button>
+        <button class="btn btn-soft" type="button" onclick="resetDefaults()">إعادة الضبط الافتراضي</button>
+        <button class="btn btn-soft" type="button" onclick="closeAdmin()">إغلاق</button>
+      </div>
+    </section>
+
+    <div class="footer-manage">
+      <button type="button" onclick="promptAuth()">إدارة المحل</button>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DEFAULT_ADMIN_PASS = "1234566";
+    const ADMIN_PASS_KEY = "abbasi_admin_password_v1";
+    function getAdminPass(){ return localStorage.getItem(ADMIN_PASS_KEY) || DEFAULT_ADMIN_PASS; }
+    const STORAGE_KEY = "abbasi_market_v3_cms";
+
+    const NETWORK_CONFIG = {
+      vodafone: { name: "فودافون", prefix: "*9*7*" },
+      orange: { name: "أورانج", prefix: "*7115#" },
+      etisalat: { name: "إي آند (اتصالات)", prefix: "*777*" },
+      we: { name: "وي (WE)", prefix: "*322*" }
+    };
+
+    const DEFAULT_DATA = {
+      name: "ماركت العباسي",
+      phone: "01006760999",
+      address: "مول طيبة، المنطقة 11",
+      logoData: "",
+      bgColor: "#f8fafc",
+      bannerColor: "#0646b8",
+      bgImageData: "",
+      qrUrl: window.location.href,
+      activeSectionId: "sec_delivery",
+      selectedNetwork: "vodafone",
+      transferAmount: "",
+      sections: [
+        { id: "sec_delivery", title: "الدليفري", icon: "🛵", type: "buttons" },
+        { id: "sec_payment", title: "الدفع", icon: "💳", type: "buttons" },
+        { id: "sec_offers", title: "العروض", icon: "✨", type: "offers" },
+        { id: "sec_location", title: "الموقع", icon: "📍", type: "buttons" },
+        { id: "sec_inquiries", title: "الاستعلامات", icon: "💬", type: "buttons" }
+      ],
+      buttons: [
+        {
+          id: "btn_1",
+          sectionId: "sec_delivery",
+          title: "اتصال مباشر بالدليفري",
+          sub: "01006760999 — توصيل سريع للمنزل والسيارة",
+          type: "tel",
+          value: "01006760999",
+          icon: "📞",
+          badge: "اتصال",
+          colorClass: "ic-emerald",
+          subButtons: [
+            { id: "sub_1", title: "واتساب طلبات الدليفري", type: "whatsapp", value: "01006760999", badge: "واتساب" }
+          ]
+        },
+        {
+          id: "btn_2",
+          sectionId: "sec_payment",
+          title: "إنستا باي (InstaPay)",
+          sub: "01014969691 — نسخ الرقم أو إرسال الإيصال",
+          type: "copy",
+          value: "01014969691",
+          icon: "🏦",
+          badge: "نسخ الرقم",
+          colorClass: "ic-insta",
+          subButtons: [
+            { id: "sub_2", title: "إرسال صورة إيصال التحويل واتساب", type: "whatsapp", value: "01014969691", badge: "إرسال الإيصال" }
+          ]
+        },
+        {
+          id: "btn_3",
+          sectionId: "sec_location",
+          title: "موقع ماركت العباسي",
+          sub: "مول طيبة، المنطقة 11",
+          type: "link",
+          value: "https://www.google.com/maps/search/?api=1&query=%D9%85%D9%88%D9%84+%D8%B7%D9%8A%D8%A8%D8%A9+%D8%A7%D9%84%D9%85%D9%86%D8%B7%D9%82%D8%A9+11",
+          icon: "🗺️",
+          badge: "الخريطة",
+          colorClass: "ic-gold",
+          subButtons: [
+            { id: "sub_3", title: "نسخ العنوان بالكامل", type: "copy", value: "مول طيبة، المنطقة 11", badge: "نسخ" }
+          ]
+        },
+        {
+          id: "btn_4",
+          sectionId: "sec_inquiries",
+          title: "الاستعلامات وخدمة العملاء",
+          sub: "01014969691 — استفسر عن توفر المنتجات والأسعار",
+          type: "whatsapp",
+          value: "01014969691",
+          icon: "💬",
+          badge: "واتساب",
+          colorClass: "ic-wa",
+          subButtons: [
+            { id: "sub_4", title: "اتصال هاتفي للاستفسار", type: "tel", value: "01014969691", badge: "اتصال" }
+          ]
+        }
+      ],
+      offers: [
+        {
+          title: "توصيل سريع للمنزل والسيارة",
+          desc: "اطلب احتياجاتك اليومية مباشرة على الرقم الموحد 01014969691",
+          image: ""
+        },
+        {
+          title: "تحويل فودافون كاش وإنستا باي",
+          desc: "حدد الشبكة والمبلغ في قسم الدفع وحوّل مباشرة عبر لوحة الاتصال",
+          image: ""
+        }
+      ]
+    };
+
+    let tempNewOfferImage = "";
+
+    function cloneDefault() {
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneDefault();
+        return { ...cloneDefault(), ...JSON.parse(raw) };
+      } catch {
+        return cloneDefault();
+      }
+    }
+
+    let state = loadData();
+
+    // تحميل بيانات المتجر المشتركة من خادم Vercel (المخزن في Supabase)
+    async function loadRemoteData() {
+      try {
+        const response = await fetch("/api/store", { cache: "no-store" });
+        if (!response.ok) throw new Error("تعذر تحميل بيانات المتجر من السحابة");
+        const result = await response.json();
+        if (result && result.data && typeof result.data === "object") {
+          state = { ...cloneDefault(), ...result.data };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          renderPage();
+        }
+      } catch (error) {
+        console.warn("Supabase sync load:", error);
+      }
+    }
+
+    let logoTaps = 0;
+    let tapTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function cleanDigits(val) {
+      return (val || "").replace(/[^0-9]/g, "");
+    }
+
+    function runActionBySpec(type, value, label) {
+      const val = (value || state.phone || "").trim();
+      const digits = cleanDigits(val);
+      if (type === "tel") {
+        window.location.href = `tel:${digits}`;
+      } else if (type === "contacts") {
+        try { navigator.clipboard?.writeText(val); } catch {}
+        showToast(`تم نسخ ${val} وفتح لوحة الاتصال`);
+        window.location.href = `tel:${digits}`;
+      } else if (type === "copy") {
+        try { navigator.clipboard?.writeText(val); } catch {}
+        showToast(`تم النسخ: ${val}`);
+      } else if (type === "whatsapp") {
+        const waDigits = digits.startsWith("0") ? "2" + digits : digits;
+        const msg = encodeURIComponent(`السلام عليكم، بخصوص ${label || "خدمة"} في ${state.name}:`);
+        window.open(`https://wa.me/${waDigits}?text=${msg}`, "_blank", "noopener");
+      } else if (type === "link") {
+        window.open(val, "_blank", "noopener");
+      }
+    }
+
+    function executeButtonAction(btnId) {
+      const btn = state.buttons.find(b => b.id === btnId);
+      if (!btn) return;
+      runActionBySpec(btn.type, btn.value, btn.title);
+    }
+
+    function executeSubButtonAction(btnId, subId) {
+      const btn = state.buttons.find(b => b.id === btnId);
+      if (!btn || !Array.isArray(btn.subButtons)) return;
+      const sub = btn.subButtons.find(s => s.id === subId);
+      if (!sub) return;
+      runActionBySpec(sub.type, sub.value, sub.title);
+    }
+
+    /* تحويل فودافون كاش / المحافظ حسب الشبكة والمبلغ والانتقال للوحة الاتصال */
+    function buildTransferDialCode() {
+      const netKey = state.selectedNetwork || "vodafone";
+      const net = NETWORK_CONFIG[netKey] || NETWORK_CONFIG.vodafone;
+      const targetPhone = cleanDigits(state.phone || "01014969691");
+      const amount = cleanDigits(state.transferAmount || "");
+      return amount
+        ? `${net.prefix}${targetPhone}*${amount}#`
+        : `${net.prefix}${targetPhone}#`;
+    }
+
+    function selectNetwork(netKey) {
+      state.selectedNetwork = netKey;
+      updateDialPreviewOnly();
+      document.querySelectorAll(".net-chip").forEach(chip => {
+        chip.classList.toggle("active", chip.dataset.net === netKey);
+      });
+    }
+
+    function onAmountChange(val) {
+      state.transferAmount = val;
+      updateDialPreviewOnly();
+    }
+
+    function updateDialPreviewOnly() {
+      const codeEl = document.getElementById("dialCodePreview");
+      if (codeEl) codeEl.textContent = buildTransferDialCode();
+    }
+
+    function dialTransferNow() {
+      const code = buildTransferDialCode();
+      try { navigator.clipboard?.writeText(code); } catch {}
+      const encodedTel = encodeURIComponent(code);
+      showToast(`جاري فتح لوحة الاتصال: ${code}`);
+      window.location.href = `tel:${encodedTel}`;
+    }
+
+    function renderPaymentTransferWidget() {
+      const netKey = state.selectedNetwork || "vodafone";
+      const amountVal = state.transferAmount || "";
+      const dialCode = buildTransferDialCode();
+
+      return `
+        <div class="vf-transfer-box">
+          <div class="vf-transfer-title">📱 تحويل فودافون كاش والمحافظ — تحديد الشبكة والمبلغ</div>
+          <label style="margin-top: 0;">1. اختر الشبكة المحوّل منها:</label>
+          <div class="net-chips">
+            <button type="button" class="net-chip ${netKey === "vodafone" ? "active" : ""}" data-net="vodafone" onclick="selectNetwork('vodafone')">🔴 فودافون</button>
+            <button type="button" class="net-chip ${netKey === "orange" ? "active" : ""}" data-net="orange" onclick="selectNetwork('orange')">🟠 أورانج</button>
+            <button type="button" class="net-chip ${netKey === "etisalat" ? "active" : ""}" data-net="etisalat" onclick="selectNetwork('etisalat')">🟢 إي آند</button>
+            <button type="button" class="net-chip ${netKey === "we" ? "active" : ""}" data-net="we" onclick="selectNetwork('we')">🟣 وي (WE)</button>
+          </div>
+
+          <label for="transferAmountInput">2. أدخل المبلغ المراد تحويله (بالجنيه):</label>
+          <input id="transferAmountInput" type="number" inputmode="numeric" min="1" placeholder="مثال: 150" value="${amountVal}" oninput="onAmountChange(this.value)" />
+
+          <div class="dial-preview-box">
+            الرقم المستهدف: <strong>${state.phone}</strong> — كود التحويل الجاهز:
+            <div class="dial-code-highlight" id="dialCodePreview">${dialCode}</div>
+          </div>
+
+          <button type="button" class="btn-vf-dial" onclick="dialTransferNow()">
+            📞 اضغط للتحويل إلى لوحة الاتصال الآن
+          </button>
+        </div>
+      `;
+    }
+
+    function renderQR(url) {
+      const box = document.getElementById("qrcode");
+      box.innerHTML = "";
+      const targetUrl = (url && url.trim()) ? url.trim() : window.location.href;
+      document.getElementById("qrUrlText").textContent = targetUrl;
+      if (typeof QRCode !== "undefined") {
+        new QRCode(box, {
+          text: targetUrl,
+          width: 185,
+          height: 185,
+          colorDark: "#064e3b",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      }
+    }
+
+    function applyTheme() {
+      document.body.style.backgroundColor = state.bgColor || "#f8fafc";
+      if (state.bgImageData && state.bgImageData.trim()) {
+        document.body.style.backgroundImage = `url('${state.bgImageData.trim()}')`;
+      } else {
+        document.body.style.backgroundImage = "none";
+      }
+      const banner = document.getElementById("topBanner");
+      const bColor = state.bannerColor || "#065f46";
+      banner.style.background = `radial-gradient(circle at top right, ${bColor} 0%, #042f2e 75%, #022c22 100%)`;
+    }
+
+    function renderPage() {
+      applyTheme();
+      document.title = state.name || "ماركت العباسي";
+      document.getElementById("storeName").textContent = state.name;
+      document.getElementById("storeAddress").textContent = `📍 ${state.address}`;
+
+      const logoInner = document.getElementById("logoInner");
+      if (state.logoData && state.logoData.trim()) {
+        logoInner.innerHTML = `<img src="${state.logoData.trim()}" alt="${state.name}" />`;
+      } else {
+        logoInner.innerHTML = `
+          <svg class="logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 24H52L48 52H16L12 24Z" fill="#F59E0B" fill-opacity="0.2" stroke="#FBBF24" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M22 24V18C22 12.4772 26.4772 8 32 8C37.5228 8 42 12.4772 42 18V24" stroke="#FDE68A" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="25" cy="34" r="2.5" fill="#FBBF24"/>
+            <circle cx="39" cy="34" r="2.5" fill="#FBBF24"/>
+            <path d="M25 41C27 43.5 37 43.5 39 41" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <span class="logo-brand">العباسي</span>
+        `;
+      }
+
+      if (!state.sections.length) {
+        state.sections = [{ id: "sec_default", title: "الرئيسية", icon: "🏠", type: "buttons" }];
+      }
+      if (!state.sections.some(s => s.id === state.activeSectionId)) {
+        state.activeSectionId = state.sections[0].id;
+      }
+
+      const tabsBar = document.getElementById("tabsBar");
+      tabsBar.innerHTML = state.sections.map(sec => `
+        <button class="tab-btn ${sec.id === state.activeSectionId ? "active" : ""}" type="button" onclick="selectSection('${sec.id}')">
+          <span class="tab-ic">${sec.icon || "📌"}</span>
+          <span>${sec.title}</span>
+        </button>
+      `).join("");
+
+      const activeSec = state.sections.find(s => s.id === state.activeSectionId) || state.sections[0];
+      const container = document.getElementById("activeTabContainer");
+
+      if (activeSec.type === "offers") {
+        const offersHtml = state.offers.length
+          ? state.offers.map(o => `
+              <div class="offer-box">
+                ${o.image ? `<img class="offer-img" src="${o.image}" alt="${o.title}" />` : ""}
+                <div class="offer-title">${o.title}</div>
+                ${o.desc ? `<div class="offer-desc">${o.desc}</div>` : ""}
+              </div>
+            `).join("")
+          : `<p style="color: var(--muted); font-size: 14px;">لا توجد عروض مضافة حالياً.</p>`;
+
+        container.innerHTML = `
+          <div class="section-card">
+            <div class="section-head">
+              <h2>${activeSec.icon || "✨"} ${activeSec.title}</h2>
+            </div>
+            ${offersHtml}
+          </div>
+        `;
+      } else {
+        const isPaymentSec = activeSec.id === "sec_payment";
+        const transferWidget = isPaymentSec ? renderPaymentTransferWidget() : "";
+
+        const secButtons = state.buttons.filter(b => b.sectionId === activeSec.id);
+        const btnsHtml = secButtons.length
+          ? secButtons.map(b => {
+              let pillClass = "pill-tag";
+              if (b.type === "contacts") pillClass += " pill-vf";
+              else if (b.type === "copy") pillClass += " pill-insta";
+              else if (b.type === "whatsapp" || b.type === "tel") pillClass += " pill-green";
+
+              const subs = Array.isArray(b.subButtons) ? b.subButtons : [];
+              const subsHtml = subs.length
+                ? `<div class="sub-buttons-grid">
+                    ${subs.map(s => `
+                      <button type="button" class="sub-action-btn" onclick="executeSubButtonAction('${b.id}', '${s.id}')">
+                        <span>↳ ${s.title}</span>
+                        <span class="pill-tag">${s.badge || "فتح"}</span>
+                      </button>
+                    `).join("")}
+                  </div>`
+                : "";
+
+              return `
+                <div class="btn-block-wrapper">
+                  <button class="action-item" type="button" onclick="executeButtonAction('${b.id}')">
+                    <div class="action-left">
+                      <div class="icon-box ${b.colorClass || "ic-emerald"}">${b.icon || "⚡"}</div>
+                      <div>
+                        <span class="action-title">${b.title}</span>
+                        <span class="action-sub">${b.sub || ""}</span>
+                      </div>
+                    </div>
+                    <span class="${pillClass}">${b.badge || "فتح"}</span>
+                  </button>
+                  ${subsHtml}
+                </div>
+              `;
+            }).join("")
+          : (isPaymentSec ? "" : `<p style="color: var(--muted); font-size: 14px;">لا توجد أزرار في هذا القسم بعد.</p>`);
+
+        container.innerHTML = `
+          <div class="section-card">
+            <div class="section-head">
+              <h2>${activeSec.icon || "📌"} قسم ${activeSec.title}</h2>
+            </div>
+            ${transferWidget}
+            ${btnsHtml}
+          </div>
+        `;
+      }
+
+      renderQR(state.qrUrl || window.location.href);
+    }
+
+    function selectSection(secId) {
+      state.activeSectionId = secId;
+      renderPage();
+    }
+
+    function copySiteUrl() {
+      const u = state.qrUrl || window.location.href;
+      navigator.clipboard?.writeText(u);
+      showToast("تم نسخ رابط الصفحة");
+    }
+
+    function downloadQR() {
+      const box = document.getElementById("qrcode");
+      if (!box) return showToast("لم يتم العثور على رمز QR");
+
+      const saveBlob = (blob) => {
+        if (!blob) return showToast("تعذر تجهيز صورة QR؛ حاول مرة أخرى");
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "abbasi-market-qr.png";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast("تم تجهيز صورة QR للتنزيل والطباعة");
+      };
+
+      // المسار المعتاد في مكتبة QRCode.js: صورة أو Canvas.
+      const img = box.querySelector("img");
+      if (img && (img.currentSrc || img.src)) {
+        const imageUrl = img.currentSrc || img.src;
+        if (imageUrl.startsWith("data:image/")) {
+          const a = document.createElement("a");
+          a.href = imageUrl;
+          a.download = "abbasi-market-qr.png";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          showToast("تم تجهيز صورة QR للتنزيل والطباعة");
+          return;
+        }
+        if (img.complete && img.naturalWidth > 0) {
+          const c = document.createElement("canvas");
+          c.width = img.naturalWidth;
+          c.height = img.naturalHeight;
+          c.getContext("2d").drawImage(img, 0, 0);
+          c.toBlob(saveBlob, "image/png");
+          return;
+        }
+      }
+
+      const canvas = box.querySelector("canvas");
+      if (canvas) {
+        if (canvas.toBlob) canvas.toBlob(saveBlob, "image/png");
+        else {
+          const a = document.createElement("a");
+          a.href = canvas.toDataURL("image/png");
+          a.download = "abbasi-market-qr.png";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          showToast("تم تجهيز صورة QR للتنزيل والطباعة");
+        }
+        return;
+      }
+
+      // بعض المتصفحات تعرض QRCode.js كجدول خلايا بدلاً من صورة/Canvas.
+      // نحول خلايا الجدول إلى PNG مع هامش أبيض حول الرمز ليسهل مسحه بالكاميرا.
+      const table = box.querySelector("table");
+      if (table) {
+        const rows = Array.from(table.rows || []);
+        const matrix = rows.map(row => Array.from(row.cells || []));
+        const rowCount = matrix.length;
+        const colCount = Math.max(0, ...matrix.map(row => row.length));
+        if (!rowCount || !colCount) return showToast("تعذر قراءة وحدات رمز QR");
+
+        const scale = 8;
+        const quiet = 4 * scale;
+        const c = document.createElement("canvas");
+        c.width = colCount * scale + quiet * 2;
+        c.height = rowCount * scale + quiet * 2;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, c.width, c.height);
+
+        matrix.forEach((row, y) => row.forEach((cell, x) => {
+          const color = getComputedStyle(cell).backgroundColor || cell.style.backgroundColor;
+          const match = color.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
+          const isDark = match
+            ? (Number(match[1]) * 0.299 + Number(match[2]) * 0.587 + Number(match[3]) * 0.114) < 180
+            : /black|#0{3,6}|#064e3b/i.test(color);
+          if (isDark) {
+            ctx.fillStyle = "#064e3b";
+            ctx.fillRect(quiet + x * scale, quiet + y * scale, scale, scale);
+          }
+        }));
+        if (c.toBlob) c.toBlob(saveBlob, "image/png");
+        else {
+          const a = document.createElement("a");
+          a.href = c.toDataURL("image/png");
+          a.download = "abbasi-market-qr.png";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          showToast("تم تجهيز صورة QR للتنزيل والطباعة");
+        }
+        return;
+      }
+
+      showToast("لم تكتمل صورة QR بعد؛ أعد تحميل الصفحة ثم حاول مجدداً");
+    }
+
+    /* إدارة المصادقة ولوحة التحكم */
+    function promptAuth() {
+      const authEl = document.getElementById("authBox");
+      const inputEl = document.getElementById("passInput");
+      authEl.classList.add("active");
+      inputEl.value = "";
+      authEl.scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => inputEl.focus(), 150);
+    }
+
+    function hideAuth() {
+      document.getElementById("authBox").classList.remove("active");
+    }
+
+    function changeAdminPassword() {
+      const v = document.getElementById("newAdminPass").value.trim();
+      if (!/^\d{6,}$/.test(v)) { showToast("اكتب رقمًا سريًا من 6 أرقام على الأقل"); return; }
+      localStorage.setItem(ADMIN_PASS_KEY, v);
+      document.getElementById("newAdminPass").value = "";
+      showToast("تم تغيير الرقم السري على هذا الجهاز والمتصفح");
+    }
+
+    function verifyPass() {
+      const val = document.getElementById("passInput").value.trim();
+      if (val === getAdminPass()) {
+        hideAuth();
+        openAdmin();
+      } else {
+        showToast("الرقم السري غير صحيح");
+      }
+    }
+
+    document.getElementById("storeLogo").addEventListener("click", () => {
+      logoTaps++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => { logoTaps = 0; }, 2500);
+      if (logoTaps >= 5) {
+        logoTaps = 0;
+        promptAuth();
+      } else {
+        showToast(`الضغطات: ${logoTaps}/5`);
+      }
+    });
+
+    function switchAdminTab(subId, btnEl) {
+      document.querySelectorAll(".admin-tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".admin-subpanel").forEach(p => p.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      document.getElementById("admin-sub-" + subId)?.classList.add("active");
+    }
+
+    function handleImageUpload(event, target) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const result = e.target?.result || "";
+        if (target === "logo") {
+          state.logoData = result;
+          document.getElementById("inpLogoUrl").value = "";
+          showToast("تم تحميل صورة الشعار");
+        } else if (target === "bg") {
+          state.bgImageData = result;
+          document.getElementById("inpBgUrl").value = "";
+          showToast("تم تحميل صورة الخلفية");
+        }
+        renderPage();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearLogo() {
+      state.logoData = "";
+      document.getElementById("inpLogoUrl").value = "";
+      document.getElementById("inpLogoFile").value = "";
+      renderPage();
+      showToast("تم استعادة الشعار الافتراضي");
+    }
+
+    function clearBgImage() {
+      state.bgImageData = "";
+      document.getElementById("inpBgUrl").value = "";
+      document.getElementById("inpBgFile").value = "";
+      renderPage();
+      showToast("تمت إزالة صورة الخلفية");
+    }
+
+    function renderAdminSections() {
+      const wrap = document.getElementById("adminSectionsList");
+      wrap.innerHTML = state.sections.map((sec, idx) => `
+        <div class="manage-card">
+          <div class="grid-2">
+            <div>
+              <label>اسم القسم</label>
+              <input type="text" value="${sec.title}" onchange="updateSectionField(${idx}, 'title', this.value)" />
+            </div>
+            <div>
+              <label>الأيقونة ونوع القسم</label>
+              <div style="display: flex; gap: 6px;">
+                <input type="text" value="${sec.icon}" style="width: 60px; text-align: center;" onchange="updateSectionField(${idx}, 'icon', this.value)" />
+                <select onchange="updateSectionField(${idx}, 'type', this.value)">
+                  <option value="buttons" ${sec.type === "buttons" ? "selected" : ""}>أزرار تفاعلية</option>
+                  <option value="offers" ${sec.type === "offers" ? "selected" : ""}>عروض (صور/كتابة)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="manage-row" style="margin-top: 8px;">
+            <span style="font-size: 12px; color: var(--muted);">ترتيب القسم: ${idx + 1}</span>
+            <button class="btn btn-danger" type="button" onclick="deleteSection(${idx})">حذف القسم</button>
+          </div>
+        </div>
+      `).join("");
+
+      const secSelect = document.getElementById("newBtnSection");
+      const btnSections = state.sections.filter(s => s.type === "buttons");
+      secSelect.innerHTML = btnSections.map(s => `<option value="${s.id}">${s.icon} ${s.title}</option>`).join("");
+    }
+
+    function updateSectionField(idx, field, val) {
+      if (state.sections[idx]) {
+        state.sections[idx][field] = val.trim();
+        renderAdminSections();
+        renderAdminButtons();
+        renderPage();
+      }
+    }
+
+    function addSection() {
+      const title = document.getElementById("newSecTitle").value.trim();
+      const icon = document.getElementById("newSecIcon").value.trim() || "📌";
+      const type = document.getElementById("newSecType").value;
+      if (!title) return showToast("أدخل اسم القسم أولاً");
+      const newSec = { id: "sec_" + Date.now(), title, icon, type };
+      state.sections.push(newSec);
+      state.activeSectionId = newSec.id;
+      document.getElementById("newSecTitle").value = "";
+      renderAdminSections();
+      renderAdminButtons();
+      renderPage();
+      showToast("تمت إضافة القسم بنجاح");
+    }
+
+    function deleteSection(idx) {
+      if (state.sections.length <= 1) return showToast("يجب بقاء قسم واحد على الأقل");
+      const removed = state.sections.splice(idx, 1)[0];
+      state.buttons = state.buttons.filter(b => b.sectionId !== removed.id);
+      renderAdminSections();
+      renderAdminButtons();
+      renderPage();
+      showToast("تم حذف القسم");
+    }
+
+    function renderAdminButtons() {
+      const wrap = document.getElementById("adminButtonsList");
+      const btnSections = state.sections.filter(s => s.type === "buttons");
+
+      wrap.innerHTML = state.buttons.map((b, idx) => {
+        const secOptions = btnSections.map(s =>
+          `<option value="${s.id}" ${s.id === b.sectionId ? "selected" : ""}>${s.icon} ${s.title}</option>`
+        ).join("");
+
+        const subs = Array.isArray(b.subButtons) ? b.subButtons : [];
+        const subsAdminHtml = subs.map((s, sIdx) => `
+          <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px; margin-top: 6px;">
+            <div class="grid-2">
+              <input type="text" value="${s.title}" placeholder="عنوان الزر الداخلي" onchange="updateSubButton(${idx}, ${sIdx}, 'title', this.value)" />
+              <select onchange="updateSubButton(${idx}, ${sIdx}, 'type', this.value)">
+                <option value="whatsapp" ${s.type === "whatsapp" ? "selected" : ""}>واتساب</option>
+                <option value="tel" ${s.type === "tel" ? "selected" : ""}>اتصال</option>
+                <option value="copy" ${s.type === "copy" ? "selected" : ""}>نسخ</option>
+                <option value="link" ${s.type === "link" ? "selected" : ""}>رابط خارجي</option>
+              </select>
+            </div>
+            <div class="grid-2" style="margin-top: 6px;">
+              <input type="text" value="${s.value}" placeholder="الرقم أو الرابط" onchange="updateSubButton(${idx}, ${sIdx}, 'value', this.value)" />
+              <div style="display: flex; gap: 6px;">
+                <input type="text" value="${s.badge || ""}" placeholder="الشارة" onchange="updateSubButton(${idx}, ${sIdx}, 'badge', this.value)" />
+                <button class="btn btn-danger" type="button" onclick="deleteSubButton(${idx}, ${sIdx})">حذف</button>
+              </div>
+            </div>
+          </div>
+        `).join("");
+
+        return `
+          <div class="manage-card">
+            <div class="grid-2">
+              <div>
+                <label>القسم التابع له</label>
+                <select onchange="updateButtonField(${idx}, 'sectionId', this.value)">${secOptions}</select>
+              </div>
+              <div>
+                <label>وظيفة الزر الرئيسي</label>
+                <select onchange="updateButtonField(${idx}, 'type', this.value)">
+                  <option value="tel" ${b.type === "tel" ? "selected" : ""}>اتصال هاتفي</option>
+                  <option value="contacts" ${b.type === "contacts" ? "selected" : ""}>لوحة الاتصال / جهات الاتصال</option>
+                  <option value="copy" ${b.type === "copy" ? "selected" : ""}>نسخ رقم / نص</option>
+                  <option value="whatsapp" ${b.type === "whatsapp" ? "selected" : ""}>واتساب</option>
+                  <option value="link" ${b.type === "link" ? "selected" : ""}>رابط خارجي</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label>عنوان الزر</label>
+                <input type="text" value="${b.title}" onchange="updateButtonField(${idx}, 'title', this.value)" />
+              </div>
+              <div>
+                <label>الوصف الفرعي</label>
+                <input type="text" value="${b.sub || ""}" onchange="updateButtonField(${idx}, 'sub', this.value)" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label>الرقم أو الرابط</label>
+                <input type="text" value="${b.value}" onchange="updateButtonField(${idx}, 'value', this.value)" />
+              </div>
+              <div>
+                <label>الأيقونة والشارة</label>
+                <div style="display: flex; gap: 6px;">
+                  <input type="text" value="${b.icon || "⚡"}" style="width: 56px; text-align: center;" onchange="updateButtonField(${idx}, 'icon', this.value)" />
+                  <input type="text" value="${b.badge || ""}" onchange="updateButtonField(${idx}, 'badge', this.value)" />
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 10px; border-top: 1px dashed #e2e8f0; padding-top: 8px;">
+              <strong style="font-size: 13px; color: #065f46;">الأزرار الداخلية داخل هذا الزر:</strong>
+              ${subsAdminHtml}
+              <button class="btn btn-soft" type="button" style="margin-top: 8px;" onclick="addSubButton(${idx})">+ إضافة زر داخل هذا الزر</button>
+            </div>
+
+            <div class="manage-row" style="margin-top: 10px;">
+              <select style="width: auto;" onchange="updateButtonField(${idx}, 'colorClass', this.value)">
+                <option value="ic-emerald" ${b.colorClass === "ic-emerald" ? "selected" : ""}>أخضر زمردي</option>
+                <option value="ic-wa" ${b.colorClass === "ic-wa" ? "selected" : ""}>واتساب</option>
+                <option value="ic-vf" ${b.colorClass === "ic-vf" ? "selected" : ""}>أحمر</option>
+                <option value="ic-insta" ${b.colorClass === "ic-insta" ? "selected" : ""}>أزرق</option>
+                <option value="ic-gold" ${b.colorClass === "ic-gold" ? "selected" : ""}>ذهبي</option>
+                <option value="ic-dark" ${b.colorClass === "ic-dark" ? "selected" : ""}>داكن</option>
+              </select>
+              <button class="btn btn-danger" type="button" onclick="deleteButton(${idx})">حذف الزر الرئيسي</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateButtonField(idx, field, val) {
+      if (state.buttons[idx]) {
+        state.buttons[idx][field] = val.trim();
+        renderPage();
+      }
+    }
+
+    function addButton() {
+      const sectionId = document.getElementById("newBtnSection").value;
+      const type = document.getElementById("newBtnType").value;
+      const title = document.getElementById("newBtnTitle").value.trim();
+      const sub = document.getElementById("newBtnSub").value.trim();
+      const value = document.getElementById("newBtnValue").value.trim() || state.phone;
+      const icon = document.getElementById("newBtnIcon").value.trim() || "⚡";
+      const badge = document.getElementById("newBtnBadge").value.trim() || "فتح";
+
+      if (!sectionId) return showToast("اختر قسماً من نوع أزرار أولاً");
+      if (!title) return showToast("أدخل عنوان الزر");
+
+      const colorMap = { tel: "ic-emerald", contacts: "ic-vf", copy: "ic-insta", whatsapp: "ic-wa", link: "ic-gold" };
+      state.buttons.push({
+        id: "btn_" + Date.now(),
+        sectionId,
+        title,
+        sub,
+        type,
+        value,
+        icon,
+        badge,
+        colorClass: colorMap[type] || "ic-emerald",
+        subButtons: []
+      });
+
+      document.getElementById("newBtnTitle").value = "";
+      document.getElementById("newBtnSub").value = "";
+      document.getElementById("newBtnValue").value = "";
+      state.activeSectionId = sectionId;
+      renderAdminButtons();
+      renderPage();
+      showToast("تمت إضافة الزر الرئيسي");
+    }
+
+    function deleteButton(idx) {
+      state.buttons.splice(idx, 1);
+      renderAdminButtons();
+      renderPage();
+      showToast("تم حذف الزر");
+    }
+
+    function addSubButton(btnIdx) {
+      if (!state.buttons[btnIdx]) return;
+      if (!Array.isArray(state.buttons[btnIdx].subButtons)) state.buttons[btnIdx].subButtons = [];
+      state.buttons[btnIdx].subButtons.push({
+        id: "sub_" + Date.now(),
+        title: "زر داخلي جديد",
+        type: "whatsapp",
+        value: state.phone,
+        badge: "فتح"
+      });
+      renderAdminButtons();
+      renderPage();
+      showToast("تمت إضافة زر داخلي");
+    }
+
+    function updateSubButton(btnIdx, subIdx, field, val) {
+      const sub = state.buttons[btnIdx]?.subButtons?.[subIdx];
+      if (sub) {
+        sub[field] = val.trim();
+        renderPage();
+      }
+    }
+
+    function deleteSubButton(btnIdx, subIdx) {
+      state.buttons[btnIdx]?.subButtons?.splice(subIdx, 1);
+      renderAdminButtons();
+      renderPage();
+      showToast("تم حذف الزر الداخلي");
+    }
+
+    /* إدارة العروض (كتابة وصور) */
+    function handleNewOfferImage(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        tempNewOfferImage = e.target?.result || "";
+        document.getElementById("newOfferImgUrl").value = "";
+        showToast("تم تجهيز صورة العرض");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function addOfferItem() {
+      const title = document.getElementById("newOfferTitle").value.trim();
+      const desc = document.getElementById("newOfferDesc").value.trim();
+      const urlImg = document.getElementById("newOfferImgUrl").value.trim();
+      const finalImg = urlImg || tempNewOfferImage || "";
+
+      if (!title && !finalImg) return showToast("أدخل عنوان العرض أو اختر صورة");
+      state.offers.push({
+        title: title || "عرض خاص",
+        desc,
+        image: finalImg
+      });
+
+      document.getElementById("newOfferTitle").value = "";
+      document.getElementById("newOfferDesc").value = "";
+      document.getElementById("newOfferImgUrl").value = "";
+      document.getElementById("newOfferImgFile").value = "";
+      tempNewOfferImage = "";
+
+      renderAdminOffers();
+      renderPage();
+      showToast("تمت إضافة العرض");
+    }
+
+    function renderAdminOffers() {
+      const wrap = document.getElementById("adminOffersList");
+      wrap.innerHTML = state.offers.map((o, idx) => `
+        <div class="manage-card">
+          ${o.image ? `<img src="${o.image}" alt="${o.title}" style="width: 100%; max-height: 140px; object-fit: cover; border-radius: 10px; margin-bottom: 8px;" />` : ""}
+          <div class="grid-2">
+            <div>
+              <label>عنوان العرض</label>
+              <input type="text" value="${o.title}" onchange="updateOfferField(${idx}, 'title', this.value)" />
+            </div>
+            <div>
+              <label>التفاصيل / الكتابة</label>
+              <input type="text" value="${o.desc || ""}" onchange="updateOfferField(${idx}, 'desc', this.value)" />
+            </div>
+          </div>
+          <div class="grid-2" style="margin-top: 6px;">
+            <div>
+              <label>تغيير الصورة من الهاتف</label>
+              <input type="file" accept="image/*" onchange="updateOfferImageFile(event, ${idx})" />
+            </div>
+            <div>
+              <label>أو رابط صورة</label>
+              <input type="url" value="${(o.image && !o.image.startsWith("data:")) ? o.image : ""}" placeholder="https://..." onchange="updateOfferField(${idx}, 'image', this.value)" />
+            </div>
+          </div>
+          <div class="manage-row" style="margin-top: 8px;">
+            <button class="btn btn-soft" type="button" onclick="updateOfferField(${idx}, 'image', '')">إزالة الصورة (كتابة فقط)</button>
+            <button class="btn btn-danger" type="button" onclick="deleteOffer(${idx})">حذف العرض</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function updateOfferField(idx, field, val) {
+      if (state.offers[idx]) {
+        state.offers[idx][field] = val.trim();
+        renderAdminOffers();
+        renderPage();
+      }
+    }
+
+    function updateOfferImageFile(event, idx) {
+      const file = event.target.files?.[0];
+      if (!file || !state.offers[idx]) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        state.offers[idx].image = e.target?.result || "";
+        renderAdminOffers();
+        renderPage();
+        showToast("تم تحديث صورة العرض");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function deleteOffer(idx) {
+      state.offers.splice(idx, 1);
+      renderAdminOffers();
+      renderPage();
+      showToast("تم حذف العرض");
+    }
+
+    function openAdmin() {
+      document.getElementById("inpName").value = state.name;
+      document.getElementById("inpPhone").value = state.phone;
+      document.getElementById("inpAddress").value = state.address;
+      document.getElementById("inpLogoUrl").value = (state.logoData && !state.logoData.startsWith("data:")) ? state.logoData : "";
+      document.getElementById("inpBgColor").value = state.bgColor || "#f8fafc";
+      document.getElementById("inpBannerColor").value = state.bannerColor || "#065f46";
+      document.getElementById("inpBgUrl").value = (state.bgImageData && !state.bgImageData.startsWith("data:")) ? state.bgImageData : "";
+      document.getElementById("inpQrUrl").value = state.qrUrl || window.location.href;
+
+      renderAdminSections();
+      renderAdminButtons();
+      renderAdminOffers();
+
+      document.getElementById("adminPanel").classList.add("active");
+      document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function closeAdmin() {
+      document.getElementById("adminPanel").classList.remove("active");
+    }
+
+    async function saveAllSettings() {
+      state.name = document.getElementById("inpName").value.trim() || "ماركت العباسي";
+      state.phone = document.getElementById("inpPhone").value.trim() || "01006760999";
+      state.address = document.getElementById("inpAddress").value.trim() || "مول طيبة، المنطقة 11";
+      state.bgColor = document.getElementById("inpBgColor").value || "#f8fafc";
+      state.bannerColor = document.getElementById("inpBannerColor").value || "#065f46";
+
+      const logoUrlVal = document.getElementById("inpLogoUrl").value.trim();
+      if (logoUrlVal) state.logoData = logoUrlVal;
+
+      const bgUrlVal = document.getElementById("inpBgUrl").value.trim();
+      if (bgUrlVal) state.bgImageData = bgUrlVal;
+
+      state.qrUrl = document.getElementById("inpQrUrl").value.trim() || window.location.href;
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderPage();
+      try {
+        const response = await fetch("/api/store", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-admin-password": getAdminPass()
+          },
+          body: JSON.stringify({ data: state })
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || "فشل الحفظ السحابي");
+        showToast("تم حفظ التعديلات ومزامنتها مع جميع الزوار");
+      } catch (error) {
+        console.error("Supabase sync save:", error);
+        showToast("حُفظت التعديلات على هذا الجهاز فقط؛ راجع إعدادات الربط السحابي");
+      }
+    }
+
+    function resetDefaults() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = cloneDefault();
+      openAdmin();
+      renderPage();
+      showToast("تمت استعادة الإعدادات الافتراضية");
+    }
+
+    function downloadUpdatedHtml() {
+      saveAllSettings();
+      const currentDefault = JSON.stringify(state, null, 2);
+      const htmlContent = document.documentElement.outerHTML.replace(
+        /const DEFAULT_DATA = \{[\s\S]*?\n    \};/,
+        `const DEFAULT_DATA = ${currentDefault};`
+      );
+      const blob = new Blob(["<!DOCTYPE html>\n" + htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      a.click();
+      showToast("تم تحميل ملف index.html المحدث بجميع تعديلاتك");
+    }
+
+    renderPage();
+    loadRemoteData();
+  </script>
+</body>
+</html>
