@@ -840,23 +840,21 @@
     }
 
     let state = loadData();
-
-    // تحميل بيانات المتجر المشتركة من خادم Vercel (المخزن في Supabase)
-    async function loadRemoteData() {
+    // تحميل أحدث بيانات المتجر المشتركة من الخادم؛ تبقى بيانات الجهاز كنسخة احتياطية فقط.
+    async function loadSharedData() {
       try {
-        const response = await fetch("/api/store", { cache: "no-store" });
-        if (!response.ok) throw new Error("تعذر تحميل بيانات المتجر من السحابة");
+        const response = await fetch('/api/store', { cache: 'no-store' });
+        if (!response.ok) throw new Error('تعذر تحميل البيانات المشتركة');
         const result = await response.json();
-        if (result && result.data && typeof result.data === "object") {
+        if (result && result.data && typeof result.data === 'object') {
           state = { ...cloneDefault(), ...result.data };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          renderPage();
         }
       } catch (error) {
-        console.warn("Supabase sync load:", error);
+        console.warn('Shared store data unavailable:', error);
       }
+      renderPage();
     }
-
     let logoTaps = 0;
     let tapTimer = null;
 
@@ -1694,22 +1692,20 @@
       state.qrUrl = document.getElementById("inpQrUrl").value.trim() || window.location.href;
 
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      renderPage();
       try {
-        const response = await fetch("/api/store", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-admin-password": getAdminPass()
-          },
+        const response = await fetch('/api/store', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-admin-password': getAdminPass() },
           body: JSON.stringify({ data: state })
         });
         const result = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(result.error || "فشل الحفظ السحابي");
-        showToast("تم حفظ التعديلات ومزامنتها مع جميع الزوار");
+        if (!response.ok) throw new Error(result.error || 'تعذر حفظ البيانات على الخادم');
+        renderPage();
+        showToast("تم حفظ التعديلات لكل الأجهزة بنجاح");
       } catch (error) {
-        console.error("Supabase sync save:", error);
-        showToast("حُفظت التعديلات على هذا الجهاز فقط؛ راجع إعدادات الربط السحابي");
+        console.error(error);
+        renderPage();
+        showToast("لم يتم الحفظ المشترك. تحقق من إعدادات Supabase ثم أعد المحاولة");
       }
     }
 
@@ -1736,8 +1732,7 @@
       showToast("تم تحميل ملف index.html المحدث بجميع تعديلاتك");
     }
 
-    renderPage();
-    loadRemoteData();
+    loadSharedData();
   </script>
 </body>
 </html>
